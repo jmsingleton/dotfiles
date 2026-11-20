@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-packages_common=(fish ghostty btop lazygit tmux)
+packages_common=(fish ghostty btop lazygit tmux rex)
 packages_macos=(aerospace)
 packages_linux=(hypr waybar dunst rofi wlogout)
 
