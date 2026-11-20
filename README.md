@@ -87,7 +87,51 @@ Arch Linux + Hyprland desktop with Rose Pine Moon theming throughout.
 | `pacs` | `sudo pacman -S` |
 | `pacr` | `sudo pacman -Rns` |
 | `pacq` | `pacman -Qs` |
-| `cc` | Start Claude Code in tmux |
+| `cct` | Start Claude Code in tmux |
+
+## macOS (AeroSpace)
+
+Same layout as Hyprland with **`Alt` in place of `Super`**. Windows tile
+automatically; small utility apps (System Settings, Calculator, Zoom…) float.
+
+| Keys | Action |
+|------|--------|
+| `Alt + Q / B / E / R` | Ghostty / Chrome / Finder / Raycast |
+| `Alt + G` | Clipboard history (Raycast) |
+| `Alt + Escape` | Sleep display (locks) |
+| `Alt + H/J/K/L` | Move focus |
+| `Alt + Shift + H/J/K/L` | Move window |
+| `Ctrl + Alt + H/J/K/L` | Resize (Caps Lock = Ctrl) |
+| `Alt + C` | Close window |
+| `Alt + V` | Toggle floating |
+| `Alt + F` | Fullscreen |
+| `Alt + T` | Flip split direction (side-by-side ⇄ stacked) |
+| `Alt + ,` | Accordion layout (windows overlap, one visible) |
+| `Alt + Shift + R` | Even out window sizes |
+| `Alt + 1-0` | Switch workspace |
+| `Alt + Shift + 1-0` | Move window to workspace |
+| `Alt + Tab` | Previous workspace |
+| `Alt + Shift + Tab` | Move workspace to other monitor |
+| `Alt + S` / `Alt + Shift + S` | Toggle scratchpad / send window there |
+| `Alt + Shift + ;` then `R` | Reset a tangled layout |
+| `Alt + Shift + ;` then `Esc` | Reload config |
+| `Alt + Shift + ;` then `Alt + Shift + H/J/K/L` | Nest window with neighbour (make a split) |
+
+Differences from Hyprland: new windows open beside the focused one rather than
+dwindle-splitting it (use `Alt + T` / the nest keys to shape the layout); there
+is no focus-follows-mouse, so the mouse jumps to the focused window instead.
+Requires "Displays have separate Spaces" **off** (System Settings → Desktop &
+Dock). Focus border: `brew install FelixKratz/formulae/borders`.
+
+Monitors: workspaces 1–5 live on the external (HP) display, 6–10 on the laptop;
+with the external unplugged, everything falls back to the laptop. AeroSpace hides
+inactive workspaces in each display's bottom-right corner, so arrange displays
+(System Settings → Displays) so no bottom-right corner touches another screen —
+e.g. laptop centred below the external — or hidden windows peek through.
+
+System settings (fast key repeat, slim auto-hiding Dock, no widgets/desktop
+icons, Spaces config AeroSpace needs) live in `./macos-defaults.sh` — run it
+once on a new Mac, then log out and back in.
 
 ## Backups
 
