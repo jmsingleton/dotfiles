@@ -7,3 +7,4 @@
 ^\.gitignore$
 ^\.stow-local-ignore$
 ^macos-defaults\.sh$
+^rex-settings\.sh$
