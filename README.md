@@ -133,6 +133,14 @@ System settings (fast key repeat, slim auto-hiding Dock, no widgets/desktop
 icons, Spaces config AeroSpace needs) live in `./macos-defaults.sh` — run it
 once on a new Mac, then log out and back in.
 
+Video wallpaper (day/night, like the Linux setup): `./wallpaper/install.sh` builds a
+small native player that plays `~/.wallpapers/day.mp4` between sunrise and sunset
+and `night.mp4` after, pausing when the screen is locked, asleep or covered. The
+videos aren't in the repo; prepare a download with
+`./wallpaper/convert.sh in.mp4 ~/.wallpapers/day.mp4` (HEVC, 30fps, no audio).
+Rex.app settings that live in the app rather than `~/.config/rex` are reapplied
+by `./rex-settings.sh` (add `--import-themes` on a new Mac).
+
 ## Backups
 
 ### Restic (file backup to NAS)
