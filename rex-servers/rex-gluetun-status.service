@@ -1,0 +1,6 @@
+[Unit]
+Description=Show gluetun VPN health in its Rex pane
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/rex-gluetun-status

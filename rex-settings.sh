@@ -25,6 +25,9 @@ echo "Interface"
 set_ client.setting.interface.appearance.style value=glass
 set_ client.setting.interface.appearance.tint  value=true
 set_ client.setting.interface.app_icon.selection value=twilight
+# Dim unfocused panes a little (reset first so re-running doesn't keep dimming)
+set_ client.setting.interface.inactive_panes.content_opacity reset=true
+set_ client.setting.interface.inactive_panes.content_opacity decrease=3
 
 echo "Terminal"
 set_ client.setting.terminal.typography.font value="JetBrainsMono Nerd Font"

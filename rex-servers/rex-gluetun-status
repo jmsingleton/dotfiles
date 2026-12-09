@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Flag the "gluetun" pane in Rex when the VPN container's health changes, using the
+# program status protocol (OSC 7501) written to that pane's terminal. Run every minute
+# by rex-gluetun-status.timer. FORCE=unhealthy|healthy overrides the check, for testing.
+set -u
+session=mediaserver label=gluetun
+state_file="$HOME/.cache/rex-gluetun.state"
+health="${FORCE:-$(docker inspect -f '{{.State.Health.Status}}' gluetun 2>/dev/null || echo missing)}"
+
+id=$(rex --autostart=false block ls -s "$session" --json 2>/dev/null |
+     jq -r --arg l "$label" '.blocks[] | select(.label == $l) | .block_id' | head -1)
+[ -n "$id" ] || exit 0
+tty=""
+for p in $(pgrep -u "$(id -u)" -x 'bash|fish|zsh'); do
+  if tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | grep -qx "REX_BLOCK=$id"; then
+    tty=$(readlink "/proc/$p/fd/0"); break
+  fi
+done
+[ -w "$tty" ] || exit 0
+
+now="$health $tty"
+[ "$(cat "$state_file" 2>/dev/null)" = "$now" ] && exit 0   # nothing changed
+mkdir -p "$(dirname "$state_file")"; printf '%s' "$now" > "$state_file"
+
+b64() { printf '%s' "$1" | base64 -w0; }
+case "$health" in
+  healthy) seq="state=done:app=gluetun:msg=$(b64 'VPN healthy')" ;;
+  starting) seq="state=working:app=gluetun:msg=$(b64 'VPN connecting')" ;;
+  *) seq="state=error:app=gluetun:msg=$(b64 "VPN $health - torrents stopped by kill switch")" ;;
+esac
+printf '\033]7501;%s\033\\' "$seq" > "$tty"

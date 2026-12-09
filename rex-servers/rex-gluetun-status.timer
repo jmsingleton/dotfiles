@@ -1,0 +1,9 @@
+[Unit]
+Description=Check gluetun VPN health for Rex every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
