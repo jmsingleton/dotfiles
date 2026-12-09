@@ -1,0 +1,13 @@
+# session	pane label	command
+moonbloom	btop	btop
+moonbloom	status	watch -n 30 -t -c "/home/hermes/.local/bin/hermes status; echo; systemctl --user list-units --type=service --no-legend hermes-gateway.service meticulous-coffee-bridge.service rex.service"
+moonbloom	containers	watch -n 15 -t "docker ps --format 'table {{.Names}}\t{{.Status}}' | sort -k2"
+moonbloom	gateway-log	/home/hermes/.local/bin/hermes logs gateway -f -n 100
+moonbloom	errors-log	/home/hermes/.local/bin/hermes logs errors -f -n 50
+moonbloom	agent-log	/home/hermes/.local/bin/hermes logs agent -f -n 50 --level WARNING
+moonbloom	chat	/home/hermes/.local/bin/hermes --tui
+moonbloom	sessions	/home/hermes/.local/bin/hermes sessions browse
+moonbloom	board	watch -n 15 -t -c "/home/hermes/.local/bin/hermes kanban list"
+moonbloom	board-events	/home/hermes/.local/bin/hermes kanban watch --interval 2
+moonbloom	langfuse-web	docker logs -f --tail 50 hermes-langfuse-langfuse-web-1
+moonbloom	langfuse-worker	docker logs -f --tail 50 hermes-langfuse-langfuse-worker-1

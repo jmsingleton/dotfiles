@@ -1,0 +1,5 @@
+# session	pane label	command
+mediaserver	btop	btop
+mediaserver	lazydocker	lazydocker
+mediaserver	syslog	journalctl -f
+mediaserver	gluetun	docker logs -f --tail 50 gluetun

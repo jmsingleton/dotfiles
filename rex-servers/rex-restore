@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# rex-restore: after a reboot Rex brings back sessions and layouts but every pane is an
+# empty shell. This restarts each pane's program from ~/.config/rex/restore.tsv
+# (session<TAB>pane label<TAB>command). Panes already running something are left alone,
+# so it's safe to run any time. Runs at boot via rex-restore.service.
+set -u
+conf="${1:-$HOME/.config/rex/restore.tsv}"
+[ -r "$conf" ] || { echo "no $conf"; exit 1; }
+
+# Wait for the Rex server and its restored sessions (up to ~2 min at boot).
+for _ in $(seq 60); do rex --autostart=false ls >/dev/null 2>&1 && break; sleep 2; done
+sleep 5  # let restored panes start their shells
+
+# Pane shells that are idle: REX_BLOCK in their environment, no child processes.
+declare -A idle
+for p in $(pgrep -u "$(id -u)" -x 'bash|fish|zsh'); do
+  b=$(tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null | sed -n 's/^REX_BLOCK=//p')
+  [ -n "$b" ] && ! pgrep -P "$p" >/dev/null && idle[$b]=1
+done
+
+while IFS=$'\t' read -r session label cmd; do
+  [[ -z "${session// }" || "$session" == \#* ]] && continue
+  id=$(rex block ls -s "$session" --json 2>/dev/null |
+       jq -r --arg l "$label" '.blocks[] | select(.label == $l) | .block_id' | head -1)
+  if [ -z "$id" ]; then echo "missing  $session/$label"
+  elif [ -n "${idle[$id]:-}" ]; then rex send -b "$id" "$cmd"$'\r' >/dev/null && echo "started  $session/$label"
+  else echo "running  $session/$label"; fi
+done < "$conf"
